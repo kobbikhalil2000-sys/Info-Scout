@@ -1,0 +1,13 @@
+[project]
+name = "info-scout"
+version = "0.1.0"
+description = "A lightweight Linux system-information collector"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

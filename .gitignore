@@ -1,0 +1,18 @@
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Linter caches
+.ruff_cache/
+
+# Editor settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
