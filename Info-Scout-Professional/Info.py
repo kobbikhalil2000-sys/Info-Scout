@@ -87,6 +87,10 @@ def main() -> int:
         print("\nInfo-Scout interrupted. Even scouts need a break.", file=sys.stderr)
         return 130
 
+    except Exception as e:
+        print(f"Fatal Error: {e}", file=sys.stderr)
+        return 1
+
     return 0
 
 
