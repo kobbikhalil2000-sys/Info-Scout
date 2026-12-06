@@ -6,8 +6,8 @@ import sys
 RESET = "\033[0m"
 GREEN = "\033[92m"
 
-def read_services(path: str) -> int:
-    print("\033[?25l")
+def read_services(path: str) -> None:
+    print("\033[?25l", end="")
     print("\033[H\033[J", end="")
     while True:
         print("\033[H", end="")

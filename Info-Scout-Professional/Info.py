@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Info-Scout's command-line entry point."""
 
 import os
@@ -45,13 +46,13 @@ def print_info(data: InfoData) -> None:
         print()
 
 
-def help():
+def Help():
     use_color = _supports_color()
     yellow = YELLOW if use_color else ""
     blue = BLUE if use_color else ""
     reset = RESET if use_color else ""
-    print(f"{blue}paclogs : {yellow}your last 7 days of logs for pacman{reset}",
-          f"{blue}info    : {yellow}the default and shows basic info {reset}")
+    print(f"{blue}{"paclogs":<8} : {yellow}your last 7 days of logs for pacman{reset}\n"
+          f"{blue}{"info":<8}: {yellow}the default and shows basic info {reset}", end="")
 
 
 def main() -> int:
@@ -59,8 +60,13 @@ def main() -> int:
     info = create_info()
 
     try:
+        if len(sys.argv) > 2:
+            print("Too many arguments, DUMBASS !", file=sys.stderr)
+            return 2
+
         if "help" in sys.argv:
-            help()
+            Help()
+            return 0
 
         if "paclogs" in sys.argv:
             use_colors = _supports_color()
@@ -81,7 +87,8 @@ def main() -> int:
             print_info(info)
 
         else:
-            print("That's one of two, that you've never heard of help before or that you have tree for fingers")
+            print("That's one of two, that you've never heard of help before or that you have trees for fingers", file=sys.stderr)
+            return 2
             
     except KeyboardInterrupt:
         print("\nInfo-Scout interrupted. Even scouts need a break.", file=sys.stderr)
